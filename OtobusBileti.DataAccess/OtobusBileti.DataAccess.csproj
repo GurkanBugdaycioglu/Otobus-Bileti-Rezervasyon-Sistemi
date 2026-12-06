@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\OtobusBileti.Entities\OtobusBileti.Entities.csproj" />
+  </ItemGroup>
+
 </Project>
