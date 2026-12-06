@@ -1,2 +1,6 @@
 <Solution>
+  <Project Path="OtobusBileti.DataAccess/OtobusBileti.DataAccess.csproj" Id="2dc07f2b-555a-4a6c-ad4f-fd9374d5df3c" />
+  <Project Path="OtobusBileti.Entities/OtobusBileti.Entities.csproj" Id="fe64ab92-75a5-4232-97b9-b6d06458e19e" />
+  <Project Path="OtobusBileti.Services/OtobusBileti.Services.csproj" Id="2a99ba95-02ea-40ce-830d-13d0ff4009dc" />
+  <Project Path="OtobusBileti.UI/OtobusBileti.UI.csproj" Id="5328b9cf-6bcb-4a95-8ea0-0aecc6ea579f" />
 </Solution>
