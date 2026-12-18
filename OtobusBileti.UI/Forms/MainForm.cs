@@ -35,13 +35,22 @@ namespace OtobusBileti.UI.Forms
 
         private void InitializePlaceholderTabs()
         {
+            var tripControl = new TripManagementControl(_tripService, _busService);
+            var tripTab = new XtraTabPage { Text = "Sefer Yönetimi" };
+            tripTab.Controls.Add(tripControl);
             var busTab = new XtraTabPage { Text = "Otobüs Yönetimi" };
             busTab.Controls.Add(new BusManagementControl(_busService));
 
-            _tabControl.TabPages.Add(new XtraTabPage { Text = "Sefer Yönetimi" });
+            _tabControl.TabPages.Add(tripTab);
             _tabControl.TabPages.Add(busTab);
             _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Satış" });
             _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Listesi && İptal" });
+
+            _tabControl.SelectedPageChanged += async (_, e) =>
+            {
+                if (e.Page == tripTab)
+                    await tripControl.LoadDataAsync();
+            };
         }
     }
 }
