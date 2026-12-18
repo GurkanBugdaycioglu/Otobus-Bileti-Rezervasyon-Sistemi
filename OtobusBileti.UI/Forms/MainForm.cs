@@ -1,0 +1,43 @@
+using DevExpress.XtraEditors;
+using DevExpress.XtraTab;
+using OtobusBileti.Services.Interfaces;
+
+namespace OtobusBileti.UI.Forms
+{
+    public class MainForm : XtraForm
+    {
+        private readonly IBusService _busService;
+        private readonly ITripService _tripService;
+        private readonly ITicketService _ticketService;
+        private readonly XtraTabControl _tabControl;
+
+        public MainForm(IBusService busService, ITripService tripService, ITicketService ticketService)
+        {
+            _busService = busService;
+            _tripService = tripService;
+            _ticketService = ticketService;
+
+            Text = "Otobüs Bileti Rezervasyon Sistemi";
+            StartPosition = FormStartPosition.CenterScreen;
+            Size = new Size(1200, 740);
+            MinimumSize = new Size(1000, 620);
+
+            _tabControl = new XtraTabControl
+            {
+                Dock = DockStyle.Fill
+            };
+
+            Controls.Add(_tabControl);
+
+            InitializePlaceholderTabs();
+        }
+
+        private void InitializePlaceholderTabs()
+        {
+            _tabControl.TabPages.Add(new XtraTabPage { Text = "Sefer Yönetimi" });
+            _tabControl.TabPages.Add(new XtraTabPage { Text = "Otobüs Yönetimi" });
+            _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Satış" });
+            _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Listesi && İptal" });
+        }
+    }
+}
