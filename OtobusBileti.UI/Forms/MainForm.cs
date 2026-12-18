@@ -1,6 +1,7 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraTab;
 using OtobusBileti.Services.Interfaces;
+using OtobusBileti.UI.Controls;
 
 namespace OtobusBileti.UI.Forms
 {
@@ -34,8 +35,11 @@ namespace OtobusBileti.UI.Forms
 
         private void InitializePlaceholderTabs()
         {
+            var busTab = new XtraTabPage { Text = "Otobüs Yönetimi" };
+            busTab.Controls.Add(new BusManagementControl(_busService));
+
             _tabControl.TabPages.Add(new XtraTabPage { Text = "Sefer Yönetimi" });
-            _tabControl.TabPages.Add(new XtraTabPage { Text = "Otobüs Yönetimi" });
+            _tabControl.TabPages.Add(busTab);
             _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Satış" });
             _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Listesi && İptal" });
         }
