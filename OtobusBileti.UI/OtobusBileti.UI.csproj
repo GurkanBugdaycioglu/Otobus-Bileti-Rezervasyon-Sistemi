@@ -9,6 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="DevExpress.Win" Version="26.2.3" />
+    <PackageReference Include="DevExpress.Win.Design" Version="26.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\OtobusBileti.Entities\OtobusBileti.Entities.csproj" />
     <ProjectReference Include="..\OtobusBileti.Services\OtobusBileti.Services.csproj" />
   </ItemGroup>
