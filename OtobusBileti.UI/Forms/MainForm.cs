@@ -40,16 +40,21 @@ namespace OtobusBileti.UI.Forms
             tripTab.Controls.Add(tripControl);
             var busTab = new XtraTabPage { Text = "Otobüs Yönetimi" };
             busTab.Controls.Add(new BusManagementControl(_busService));
+            var ticketSaleControl = new TicketSaleControl(_tripService, _ticketService);
+            var ticketSaleTab = new XtraTabPage { Text = "Bilet Satış" };
+            ticketSaleTab.Controls.Add(ticketSaleControl);
 
             _tabControl.TabPages.Add(tripTab);
             _tabControl.TabPages.Add(busTab);
-            _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Satış" });
+            _tabControl.TabPages.Add(ticketSaleTab);
             _tabControl.TabPages.Add(new XtraTabPage { Text = "Bilet Listesi && İptal" });
 
             _tabControl.SelectedPageChanged += async (_, e) =>
             {
                 if (e.Page == tripTab)
                     await tripControl.LoadDataAsync();
+                else if (e.Page == ticketSaleTab)
+                    await ticketSaleControl.LoadTripsAsync();
             };
         }
     }
