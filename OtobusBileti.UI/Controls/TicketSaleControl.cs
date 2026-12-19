@@ -157,7 +157,6 @@ namespace OtobusBileti.UI.Controls
             _btnRefreshTrips.Click += async (_, _) => await LoadTripsAsync();
             _lkpTrip.EditValueChanged += async (_, _) => await LoadSelectedTripSeatsAsync();
             _btnSellTicket.Click += async (_, _) => await SellTicketAsync();
-            Load += async (_, _) => await LoadTripsAsync();
         }
 
         public async Task LoadTripsAsync()

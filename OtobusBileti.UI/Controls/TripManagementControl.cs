@@ -105,7 +105,6 @@ namespace OtobusBileti.UI.Controls
             _btnRefresh.Click += async (_, _) => await LoadDataAsync();
             _btnClear.Click += (_, _) => ClearForm();
             _gridView.FocusedRowChanged += (_, _) => LoadSelectedTripId();
-            Load += async (_, _) => await LoadDataAsync();
         }
 
         private static DateEdit CreateDateTimeEdit(Point location, DateTime defaultValue)

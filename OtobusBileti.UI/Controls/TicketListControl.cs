@@ -55,11 +55,9 @@ namespace OtobusBileti.UI.Controls
             Controls.Add(_gridControl);
             Controls.Add(topPanel);
 
-            // Olaylar
             _btnCancelTicket.Click += async (_, _) => await CancelTicketAsync();
             _btnRefresh.Click += async (_, _) => await LoadTicketsAsync();
             _gridView.FocusedRowChanged += (_, _) => LoadSelectedPnr();
-            Load += async (_, _) => await LoadTicketsAsync();
         }
 
         public async Task LoadTicketsAsync()
