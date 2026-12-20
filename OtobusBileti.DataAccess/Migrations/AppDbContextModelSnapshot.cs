@@ -142,6 +142,9 @@ namespace OtobusBileti.DataAccess.Migrations
                     b.Property<int>("TripId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PassengerId");
@@ -150,6 +153,8 @@ namespace OtobusBileti.DataAccess.Migrations
                         .IsUnique();
 
                     b.HasIndex("TripId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Tickets");
                 });
@@ -197,6 +202,56 @@ namespace OtobusBileti.DataAccess.Migrations
                     b.ToTable("Trips");
                 });
 
+            modelBuilder.Entity("OtobusBileti.Entities.Concrete.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("PassengerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("PasswordSalt")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("PassengerId");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("OtobusBileti.Entities.Concrete.Ticket", b =>
                 {
                     b.HasOne("OtobusBileti.Entities.Concrete.Passenger", "Passenger")
@@ -211,9 +266,16 @@ namespace OtobusBileti.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("OtobusBileti.Entities.Concrete.User", "User")
+                        .WithMany("Tickets")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Passenger");
 
                     b.Navigation("Trip");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OtobusBileti.Entities.Concrete.Trip", b =>
@@ -227,6 +289,16 @@ namespace OtobusBileti.DataAccess.Migrations
                     b.Navigation("Bus");
                 });
 
+            modelBuilder.Entity("OtobusBileti.Entities.Concrete.User", b =>
+                {
+                    b.HasOne("OtobusBileti.Entities.Concrete.Passenger", "Passenger")
+                        .WithMany()
+                        .HasForeignKey("PassengerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Passenger");
+                });
+
             modelBuilder.Entity("OtobusBileti.Entities.Concrete.Bus", b =>
                 {
                     b.Navigation("Trips");
@@ -238,6 +310,11 @@ namespace OtobusBileti.DataAccess.Migrations
                 });
 
             modelBuilder.Entity("OtobusBileti.Entities.Concrete.Trip", b =>
+                {
+                    b.Navigation("Tickets");
+                });
+
+            modelBuilder.Entity("OtobusBileti.Entities.Concrete.User", b =>
                 {
                     b.Navigation("Tickets");
                 });
