@@ -21,6 +21,7 @@ namespace OtobusBileti.DataAccess.Context
         public DbSet<Passenger> Passengers => Set<Passenger>();
         public DbSet<Trip> Trips => Set<Trip>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
+        public DbSet<User> Users => Set<User>();
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -81,6 +82,25 @@ namespace OtobusBileti.DataAccess.Context
                       .WithMany(p => p.Tickets)
                       .HasForeignKey(tk => tk.PassengerId)
                       .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(tk => tk.User)
+                      .WithMany(u => u.Tickets)
+                      .HasForeignKey(tk => tk.UserId)
+                      .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<User>(entity =>
+            {
+                entity.Property(u => u.Email).IsRequired().HasMaxLength(120);
+                entity.HasIndex(u => u.Email).IsUnique();
+                entity.Property(u => u.FullName).IsRequired().HasMaxLength(100);
+                entity.Property(u => u.PasswordHash).IsRequired().HasMaxLength(200);
+                entity.Property(u => u.PasswordSalt).IsRequired().HasMaxLength(100);
+
+                entity.HasOne(u => u.Passenger)
+                      .WithMany()
+                      .HasForeignKey(u => u.PassengerId)
+                      .OnDelete(DeleteBehavior.SetNull);
             });
         }
     }

@@ -13,5 +13,7 @@ namespace OtobusBileti.Entities.Concrete
 
         public int PassengerId { get; set; }
         public Passenger Passenger { get; set; } = null!;
+        public int? UserId { get; set; }
+        public User? User { get; set; }
     }
 }
