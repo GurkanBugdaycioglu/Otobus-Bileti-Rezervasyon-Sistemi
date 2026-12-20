@@ -18,6 +18,18 @@ namespace OtobusBileti.Services.Concrete
             _tripService = tripService;
         }
 
+        public async Task<List<Ticket>> GetTicketsByUserAsync(int userId)
+        {
+            return await _context.Tickets
+                .Include(t => t.Passenger)
+                .Include(t => t.Trip)
+                .ThenInclude(tr => tr.Bus)
+                .Where(t => t.IsActive && t.UserId == userId)
+                .OrderByDescending(t => t.CreatedDate)
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
         public async Task<List<Ticket>> GetTicketsByTripAsync(int tripId)
         {
             return await _context.Tickets
@@ -48,7 +60,7 @@ namespace OtobusBileti.Services.Concrete
                 .ToListAsync();
         }
 
-        public async Task<Ticket> SellTicketAsync(int tripId, int seatNumber, Passenger passengerInfo)
+        public async Task<Ticket> SellTicketAsync(int tripId, int seatNumber, Passenger passengerInfo, int? userId = null)
         {
             var trip = await _context.Trips
                 .Include(t => t.Bus)
@@ -97,6 +109,7 @@ namespace OtobusBileti.Services.Concrete
                 SeatNumber = seatNumber,
                 FinalPrice = finalPrice,
                 PnrCode = pnrCode,
+                UserId = userId,
                 Status = TicketStatus.Sold
             };
 
@@ -106,7 +119,7 @@ namespace OtobusBileti.Services.Concrete
             return ticket;
         }
 
-        public async Task CancelTicketAsync(string pnrCode)
+        public async Task CancelTicketAsync(string pnrCode, int? requestingUserId = null)
         {
             var ticket = await _context.Tickets
                 .Include(t => t.Trip)
@@ -118,6 +131,9 @@ namespace OtobusBileti.Services.Concrete
 
             if (ticket.Trip.DepartureTime <= DateTime.Now)
                 throw new BusinessRuleException("Sefer kalkış saati geçtiği için bilet iptal edilemez.");
+
+            if (requestingUserId.HasValue && ticket.UserId != requestingUserId.Value)
+                throw new BusinessRuleException("Yalnızca kendi hesabınıza ait biletleri iptal edebilirsiniz.");
 
             ticket.Status = TicketStatus.Cancelled;
             await _context.SaveChangesAsync();
