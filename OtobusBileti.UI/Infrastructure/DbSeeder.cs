@@ -2,6 +2,7 @@
 using OtobusBileti.DataAccess.Context;
 using OtobusBileti.Entities.Concrete;
 using OtobusBileti.Entities.Enums;
+using OtobusBileti.Services.Concrete;
 
 namespace OtobusBileti.UI.Infrastructure
 {
@@ -79,6 +80,35 @@ namespace OtobusBileti.UI.Infrastructure
                 };
 
                 await context.Trips.AddRangeAsync(trips);
+                await context.SaveChangesAsync();
+            }
+
+            if (!await context.Users.AnyAsync())
+            {
+                var (adminHash, adminSalt) = AuthService.CreatePasswordHash("Admin123!");
+                var (customerHash, customerSalt) = AuthService.CreatePasswordHash("Musteri123!");
+
+                var users = new List<User>
+                {
+                    new User
+                    {
+                        FullName = "Sistem Yöneticisi",
+                        Email = "admin@otobusbileti.com",
+                        PasswordHash = adminHash,
+                        PasswordSalt = adminSalt,
+                        Role = UserRole.Admin
+                    },
+                    new User
+                    {
+                        FullName = "Örnek Müşteri",
+                        Email = "musteri@otobusbileti.com",
+                        PasswordHash = customerHash,
+                        PasswordSalt = customerSalt,
+                        Role = UserRole.Customer
+                    }
+                };
+
+                await context.Users.AddRangeAsync(users);
                 await context.SaveChangesAsync();
             }
         }
