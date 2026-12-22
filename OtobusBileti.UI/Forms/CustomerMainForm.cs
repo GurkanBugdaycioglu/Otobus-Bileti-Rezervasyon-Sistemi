@@ -17,7 +17,7 @@ namespace OtobusBileti.UI.Forms
 
         public bool LoggedOut { get; private set; }
 
-        public CustomerMainForm(ITripService tripService, ITicketService ticketService, User currentUser)
+        public CustomerMainForm(ITripService tripService, ITicketService ticketService, IAiAssistantService aiAssistantService, User currentUser)
         {
             _tripService = tripService;
             _ticketService = ticketService;
@@ -82,6 +82,14 @@ namespace OtobusBileti.UI.Forms
 
             _tabControl.TabPages.Add(searchTab);
             _tabControl.TabPages.Add(myTicketsTab);
+
+            var aiControl = new AiAssistantControl(aiAssistantService);
+            var aiTab = new XtraTabPage { Text = "Akıllı Sefer Asistanı" };
+            aiTab.Controls.Add(aiControl);
+
+            _tabControl.TabPages.Add(searchTab);
+            _tabControl.TabPages.Add(myTicketsTab);
+            _tabControl.TabPages.Add(aiTab);
 
             Controls.Add(_tabControl);
             Controls.Add(headerPanel);
