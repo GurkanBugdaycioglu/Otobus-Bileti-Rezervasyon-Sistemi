@@ -69,7 +69,7 @@ namespace OtobusBileti.UI
         private static (string ApiKey, string Model) LoadGeminiSettings()
         {
             string apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY") ?? string.Empty;
-            string model = "gemini-2.5-flash";
+            string model = "gemini-3.5-flash-lite";
 
             string configPath = Path.Combine(AppContext.BaseDirectory, "appsettings.Development.json");
             if (!File.Exists(configPath))
