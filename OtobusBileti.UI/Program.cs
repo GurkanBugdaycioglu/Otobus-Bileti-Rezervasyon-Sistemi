@@ -36,6 +36,7 @@ namespace OtobusBileti.UI
             var tripService = new TripService(context, tripRepo);
             var ticketService = new TicketService(context, tripService);
             var (geminiApiKey, geminiModel) = LoadGeminiSettings();
+            ticketService.CleanupExpiredTicketsAsync().GetAwaiter().GetResult();
             using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
             var aiAssistantService = new GeminiAiAssistantService(httpClient, tripService, ticketService, geminiApiKey, geminiModel);
 
