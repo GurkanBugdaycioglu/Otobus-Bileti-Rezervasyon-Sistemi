@@ -76,7 +76,7 @@ namespace OtobusBileti.DataAccess.Context
                 entity.HasOne(tk => tk.Trip)
                       .WithMany(t => t.Tickets)
                       .HasForeignKey(tk => tk.TripId)
-                      .OnDelete(DeleteBehavior.Restrict);
+                      .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasOne(tk => tk.Passenger)
                       .WithMany(p => p.Tickets)

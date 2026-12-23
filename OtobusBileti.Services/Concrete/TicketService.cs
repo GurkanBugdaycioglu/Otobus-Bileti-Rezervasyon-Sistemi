@@ -139,6 +139,15 @@ namespace OtobusBileti.Services.Concrete
             await _context.SaveChangesAsync();
         }
 
+        public async Task<int> CleanupExpiredTicketsAsync()
+        {
+            var cutoffTime = DateTime.Now.AddHours(-24);
+
+            return await _context.Tickets
+                .Where(tk => tk.Trip.EstimatedArrivalTime <= cutoffTime)
+                .ExecuteDeleteAsync();
+        }
+
         private async Task<string> GenerateUniquePnrAsync()
         {
             const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

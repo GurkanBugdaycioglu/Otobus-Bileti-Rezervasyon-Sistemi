@@ -53,7 +53,7 @@ namespace OtobusBileti.UI.Forms
 
             var lblDemoHint = new LabelControl
             {
-                Text = "Admin: admin@otobusbileti.com / Admin123\nMüşteri: musteri@otobusbileti.com / Musteri123",
+                Text = "Admin: admin@admin.com / admin123\nMüşteri: 123@123.com / 123456",
                 Location = new Point(28, 224),
                 Appearance = { ForeColor = Color.Gray, Font = new Font("Segoe UI", 7.5f) }
             };

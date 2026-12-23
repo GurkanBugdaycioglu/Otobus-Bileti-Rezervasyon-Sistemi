@@ -31,23 +31,24 @@ namespace OtobusBileti.UI.Forms
             var headerPanel = new PanelControl
             {
                 Dock = DockStyle.Top,
-                Height = 48
+                Height = 48,
+                Padding = new Padding(12, 8, 12, 8)
             };
 
             var lblUserInfo = new LabelControl
             {
-                Text = $"Giriş yapan hesap: {_currentUser.FullName} ({_currentUser.Email})",
-                Location = new Point(16, 16),
+                Text = $"{_currentUser.FullName} ({_currentUser.Email})",
+                Dock = DockStyle.Left,
+                AutoSizeMode = LabelAutoSizeMode.None,
+                Width = 600,
                 Appearance = { Font = new Font("Segoe UI", 9f, FontStyle.Bold) }
             };
 
             var btnLogout = new SimpleButton
             {
                 Text = "Çıkış Yap",
-                Width = 110,
-                Height = 30,
-                Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Location = new Point(ClientSize.Width - 126, 9)
+                Dock = DockStyle.Right,
+                Width = 110
             };
 
             btnLogout.Click += (_, _) =>

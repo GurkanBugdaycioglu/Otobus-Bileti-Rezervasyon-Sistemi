@@ -19,13 +19,13 @@ namespace OtobusBileti.Services.Concrete
             ITripService tripService,
             ITicketService ticketService,
             string apiKey,
-            string model = "gemini-2.5-flash")
+            string model = "gemini-3.5-flash-lite")
         {
             _httpClient = httpClient;
             _tripService = tripService;
             _ticketService = ticketService;
             _apiKey = apiKey?.Trim() ?? string.Empty;
-            _model = string.IsNullOrWhiteSpace(model) ? "gemini-2.5-flash" : model.Trim();
+            _model = string.IsNullOrWhiteSpace(model)? "gemini-3.5-flash-lite" : model.Trim().Replace("models/", "", StringComparison.OrdinalIgnoreCase);
         }
 
         public async Task<string> AskAsync(string userQuestion, CancellationToken cancellationToken = default)
@@ -68,7 +68,7 @@ namespace OtobusBileti.Services.Concrete
             string responseJson = await response.Content.ReadAsStringAsync(cancellationToken);
 
             if (!response.IsSuccessStatusCode)
-                throw new BusinessRuleException($"Yapay zeka servisi yanıt veremedi (HTTP {(int)response.StatusCode}). API anahtarınızı ve model adını kontrol edin.");
+                throw new BusinessRuleException($"HTTP {(int)response.StatusCode} | Model: '{_model}' | Detay: {responseJson}");
 
             return ExtractResponseText(responseJson);
         }
@@ -104,17 +104,35 @@ namespace OtobusBileti.Services.Concrete
         private static string ExtractResponseText(string responseJson)
         {
             using var doc = JsonDocument.Parse(responseJson);
-            if (doc.RootElement.TryGetProperty("candidates", out var candidates) &&
-                candidates.GetArrayLength() > 0 &&
-                candidates[0].TryGetProperty("content", out var content) &&
-                content.TryGetProperty("parts", out var parts) &&
-                parts.GetArrayLength() > 0 &&
-                parts[0].TryGetProperty("text", out var text))
+            if (!doc.RootElement.TryGetProperty("candidates", out var candidates) ||
+                candidates.GetArrayLength() == 0)
             {
-                return text.GetString()?.Trim() ?? "Boş yanıt alındı.";
+                return "Yapay zeka yanıtı çözümlenemedi.";
             }
 
-            return "Yapay zeka yanıtı çözümlenemedi.";
+            var candidate = candidates[0];
+            if (!candidate.TryGetProperty("content", out var content) ||
+                !content.TryGetProperty("parts", out var parts))
+            {
+                return "Yapay zeka yanıtı çözümlenemedi.";
+            }
+
+            var sb = new StringBuilder();
+            foreach (var part in parts.EnumerateArray())
+            {
+                if (part.TryGetProperty("thought", out var thoughtProp) && thoughtProp.GetBoolean())
+                    continue;
+
+                if (part.TryGetProperty("text", out var textProp))
+                {
+                    var chunk = textProp.GetString();
+                    if (!string.IsNullOrEmpty(chunk))
+                        sb.Append(chunk);
+                }
+            }
+
+            string result = sb.ToString().Trim();
+            return string.IsNullOrEmpty(result) ? "Boş yanıt alındı." : result;
         }
     }
 }

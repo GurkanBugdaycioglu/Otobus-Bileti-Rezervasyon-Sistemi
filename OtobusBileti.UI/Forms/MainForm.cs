@@ -11,6 +11,7 @@ namespace OtobusBileti.UI.Forms
         private readonly ITripService _tripService;
         private readonly ITicketService _ticketService;
         private readonly XtraTabControl _tabControl;
+        public bool LoggedOut { get; private set; }
 
         public MainForm(IBusService busService, ITripService tripService, ITicketService ticketService)
         {
@@ -29,6 +30,48 @@ namespace OtobusBileti.UI.Forms
             };
 
             Controls.Add(_tabControl);
+
+            var headerPanel = new PanelControl
+            {
+                Dock = DockStyle.Top,
+                Height = 48,
+                Padding = new Padding(12, 8, 12, 8)
+            };
+
+            var lblRoleInfo = new LabelControl
+            {
+                Text = "Admin Paneli",
+                Dock = DockStyle.Left,
+                AutoSizeMode = LabelAutoSizeMode.None,
+                Width = 400,
+                Appearance = { Font = new Font("Segoe UI", 9f, FontStyle.Bold) }
+            };
+
+            var btnLogout = new SimpleButton
+            {
+                Text = "Çıkış Yap",
+                Dock = DockStyle.Right,
+                Width = 110
+            };
+
+            btnLogout.Click += (_, _) =>
+            {
+                var confirm = XtraMessageBox.Show(
+                    "Hesabınızdan çıkış yapmak istiyor musunuz?",
+                    "Çıkış Onayı",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm != DialogResult.Yes) return;
+
+                LoggedOut = true;
+                Close();
+            };
+
+            headerPanel.Controls.Add(lblRoleInfo);
+            headerPanel.Controls.Add(btnLogout);
+
+            Controls.Add(headerPanel);
 
             InitializePlaceholderTabs();
         }

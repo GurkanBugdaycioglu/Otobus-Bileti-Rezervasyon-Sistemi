@@ -73,10 +73,18 @@ namespace OtobusBileti.Services.Concrete
 
         public async Task DeleteTripAsync(int tripId)
         {
-            var trip = await _tripRepository.GetByIdAsync(tripId)
-                ?? throw new BusinessRuleException("İptal edilecek sefer bulunamadı.");
+            var trip = await _context.Trips
+                .Include(t => t.Tickets)
+                .FirstOrDefaultAsync(t => t.Id == tripId)
+                ?? throw new BusinessRuleException("Silinecek sefer bulunamadı.");
 
-            await _tripRepository.DeleteAsync(trip);
+            if (trip.Tickets.Count > 0)
+            {
+                _context.Tickets.RemoveRange(trip.Tickets);
+            }
+
+            _context.Trips.Remove(trip);
+            await _context.SaveChangesAsync();
         }
 
         public async Task<decimal> CalculateTicketPriceAsync(int tripId)

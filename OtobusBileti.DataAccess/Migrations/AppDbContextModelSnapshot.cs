@@ -263,7 +263,7 @@ namespace OtobusBileti.DataAccess.Migrations
                     b.HasOne("OtobusBileti.Entities.Concrete.Trip", "Trip")
                         .WithMany("Tickets")
                         .HasForeignKey("TripId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("OtobusBileti.Entities.Concrete.User", "User")
