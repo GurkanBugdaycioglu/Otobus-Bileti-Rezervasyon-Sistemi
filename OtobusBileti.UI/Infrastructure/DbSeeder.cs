@@ -43,46 +43,6 @@ namespace OtobusBileti.UI.Infrastructure
                 await context.SaveChangesAsync();
             }
 
-            if (!await context.Trips.AnyAsync())
-            {
-                var buses = await context.Buses.ToListAsync();
-                var tomorrow = DateTime.Today.AddDays(1);
-
-                var trips = new List<Trip>
-                {
-                    new Trip
-                    {
-                        DepartureCity = "İstanbul",
-                        ArrivalCity = "Ankara",
-                        DepartureTime = tomorrow.AddHours(9),
-                        EstimatedArrivalTime = tomorrow.AddHours(14.5),
-                        BasePrice = 650m,
-                        BusId = buses[0].Id
-                    },
-                    new Trip
-                    {
-                        DepartureCity = "Ankara",
-                        ArrivalCity = "İstanbul",
-                        DepartureTime = tomorrow.AddHours(15),
-                        EstimatedArrivalTime = tomorrow.AddHours(20.5),
-                        BasePrice = 600m,
-                        BusId = buses[1].Id
-                    },
-                    new Trip
-                    {
-                        DepartureCity = "İstanbul",
-                        ArrivalCity = "İzmir",
-                        DepartureTime = tomorrow.AddHours(12),
-                        EstimatedArrivalTime = tomorrow.AddHours(18),
-                        BasePrice = 750m,
-                        BusId = buses[2].Id
-                    }
-                };
-
-                await context.Trips.AddRangeAsync(trips);
-                await context.SaveChangesAsync();
-            }
-
             if (!await context.Users.AnyAsync())
             {
                 var (adminHash, adminSalt) = AuthService.CreatePasswordHash("admin123");
