@@ -52,7 +52,11 @@ namespace OtobusBileti.UI
                 {
                     using var adminForm = new MainForm(busService, tripService, ticketService);
                     Application.Run(adminForm);
-                    break;
+
+                    if (!adminForm.LoggedOut)
+                        break;
+
+                    authService.Logout();
                 }
                 else
                 {
