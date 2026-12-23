@@ -85,15 +85,15 @@ namespace OtobusBileti.UI.Infrastructure
 
             if (!await context.Users.AnyAsync())
             {
-                var (adminHash, adminSalt) = AuthService.CreatePasswordHash("Admin123!");
-                var (customerHash, customerSalt) = AuthService.CreatePasswordHash("Musteri123!");
+                var (adminHash, adminSalt) = AuthService.CreatePasswordHash("admin123");
+                var (customerHash, customerSalt) = AuthService.CreatePasswordHash("123456");
 
                 var users = new List<User>
                 {
                     new User
                     {
                         FullName = "Sistem Yöneticisi",
-                        Email = "admin@otobusbileti.com",
+                        Email = "admin@admin.com",
                         PasswordHash = adminHash,
                         PasswordSalt = adminSalt,
                         Role = UserRole.Admin
@@ -101,7 +101,7 @@ namespace OtobusBileti.UI.Infrastructure
                     new User
                     {
                         FullName = "Örnek Müşteri",
-                        Email = "musteri@otobusbileti.com",
+                        Email = "123@123.com",
                         PasswordHash = customerHash,
                         PasswordSalt = customerSalt,
                         Role = UserRole.Customer
